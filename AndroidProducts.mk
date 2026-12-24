@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/orangefox_a20s.mk
+    $(LOCAL_DIR)/twrp_a20s.mk
 
 COMMON_LUNCH_CHOICES := \
-    orangefox_a20s-eng \
-    orangefox_a20s-userdebug
+    twrp_a20s-eng \
+    twrp_a20s-userdebug
