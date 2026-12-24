@@ -1,4 +1,4 @@
-# Copyright (C) 2026 The TWRP Open Source Project
+# Copyright (C) 2026 The OrangeFox Recovery Project
 # SPDX-License-Identifier: Apache-2.0
 
 DEVICE_PATH := device/samsung/a20s
@@ -32,7 +32,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_COPY_OUT_VENDOR := vendor
 
-# Kernel and DTBO prebuilts retained from the original device tree
+# Existing kernel and DTBO prebuilts.
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz-dtb
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_INCLUDE_RECOVERY_DTBO := true
@@ -57,9 +57,8 @@ BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0 an
 # Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 
-# TWRP
+# UI
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := hbtp_vm
-TW_USE_TOOLBOX := true

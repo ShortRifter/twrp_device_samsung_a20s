@@ -1,13 +1,7 @@
-# Copyright (C) 2026 The TWRP Open Source Project
+# Copyright (C) 2026 The OrangeFox Recovery Project
 # SPDX-License-Identifier: Apache-2.0
 
 LOCAL_PATH := device/samsung/a20s
 
-# Device identity
-PRODUCT_DEVICE := a20s
-PRODUCT_NAME := twrp_a20s
-PRODUCT_BRAND := samsung
-PRODUCT_MANUFACTURER := samsung
-PRODUCT_MODEL := SM-A207F
-
-# Recovery fstab is selected by BoardConfig.mk.
+# Device-specific recovery configuration is supplied by this tree.
+# Product identity is defined in orangefox_a20s.mk.

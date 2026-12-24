@@ -1,31 +1,38 @@
-# TWRP device tree — Samsung Galaxy A20s
+# OrangeFox device tree — Samsung Galaxy A20s
 
-Device tree for the Samsung Galaxy A20s (codename `a20s`, primarily SM-A207F).
+Device tree for the Samsung Galaxy A20s (a20s), primarily the SM-A207F.
 
 ## Device configuration
 
 - Platform: Qualcomm Snapdragon 450 (MSM8953)
-- Architecture: 64-bit ARM with 32-bit userspace compatibility
-- Recovery: dedicated recovery partition
-- Kernel: prebuilt `Image.gz-dtb` and DTBO are retained under `prebuilt/`
-- Fstab: `recovery.fstab`
+- Architecture: ARM64 recovery with 32-bit secondary ABI
+- Kernel: existing prebuilt Image.gz-dtb
+- DTBO: existing prebuilt dtbo.img
+- Fstab: recovery.fstab
+- Recovery product: orangefox_a20s
 
-> This is a device-tree cleanup and build-system layout conversion. It does not certify that the included kernel, DTBO, partition map, or recovery configuration works on every A20s variant or firmware.
+## OrangeFox build
 
-## Build
-
-Place this repository at `device/samsung/a20s` in a compatible TWRP source tree, sync the matching kernel source at `kernel/samsung/a20s` if your build configuration requires it, then run:
+Place this repository at device/samsung/a20s in an OrangeFox source tree that provides vendor/orangefox/config/common.mk. Ensure the matching kernel source/dependencies are available if your build setup requires them.
 
 ```bash
 source build/envsetup.sh
-lunch twrp_a20s-eng
+lunch orangefox_a20s-eng
 mka recoveryimage
 ```
 
-The exact manifest branch and proprietary dependency setup must match the TWRP source tree being used.
+The device's vendorsetup.sh exports OrangeFox build variables, including FOX_BUILD_DEVICE=a20s.
 
-## Notes
+## Full BusyBox
 
-- The original Omni product makefile has been replaced by the conventional `twrp_a20s.mk` product definition.
-- Hardware-specific boot parameters and existing prebuilt images have been preserved.
-- Encryption support and compatibility with individual firmware revisions have not been validated by this layout conversion.
+vendorsetup.sh sets:
+
+```bash
+export FOX_USE_BUSYBOX_BINARY=1
+```
+
+This is OrangeFox's supported ARM64 option to include the standalone full BusyBox executable at /sbin/busybox. It provides the full BusyBox binary rather than relying only on a reduced applet implementation. OrangeFox documents this option as adding a standalone binary; it does not by itself remove every Toybox binary or globally replace all Toybox applet calls. Any global applet/symlink replacement must be implemented and tested against the exact OrangeFox branch to avoid breaking recovery startup and scripts.
+
+## Validation status
+
+This is a structural conversion to an OrangeFox product layout. It has not yet been compiled or tested on an A20s. Kernel/DTBO compatibility, partition mapping, decryption, touch, MTP, backup/restore, and flashing must be tested on the target firmware and variant before use.
